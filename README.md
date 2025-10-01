@@ -25,11 +25,10 @@ email_summarizer/
 │── credentials.json   # Gmail API credentials
 │── token.json         # OAuth2 access token
 │── requirements.txt   # Python dependencies
-│── scripts/
+│── app/
 │   └── main.py        # Main entry point
-│── helper/
+│── modules/
 │   └── gmail_service.py
-│   └── fetcher.py
 │   └── formatter.py
 │   └── preprocessing.py
 │   └── sender.py
@@ -43,8 +42,8 @@ email_summarizer/
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/huszen/email-summarizer.git
-   cd email-summarizer
+   git clone https://github.com/huszen/email-summarizer-agent.git
+   cd email-summarizer-agent
    ```
 
 2. **Create a virtual environment**
@@ -81,7 +80,7 @@ email_summarizer/
 Run the summarizer:
 
 ```bash
-python -m scripts.main
+python -m app.main
 ```
 
 It will:
