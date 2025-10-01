@@ -19,5 +19,5 @@ URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generate
 
 # Email summary
 SUMMARY_SUBJECT = "📬 Ringkasan Email Terbaru"
-DEFAULT_RECEIVER = os.getenv("SUMMARY_RECEIVER", "hasbihd@research.com")
+DEFAULT_RECEIVER = os.getenv("SUMMARY_RECEIVER")
 LANGUAGE_MODE = "en" # "id" = Bahasa Indonesia, "en"= English
