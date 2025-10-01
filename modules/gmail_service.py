@@ -9,6 +9,49 @@ from modules.preprocessing import preprocess_emails
 from datetime import datetime, timedelta
 from config import SCOPES, CREDENTIAL_PATH, TOKEN_PATH
 
+# upgrade
+import imaplib
+import email
+from email.header import decode_header
+
+def fetch_emails(imap_server, email_user, email_pass, folder="INBOX", since=None):
+    mail = imaplib.IMAP4_SSL(imap_server)
+    mail.login(email_user, email_pass)
+    mail.select(folder)
+
+    # search emails since a certain date
+    criteria = f'(SINCE "{since}")' if since else "ALL"
+    status, messages = mail.search(None, criteria)
+
+    emails = []
+    for num in messages[0].split():
+        status, msg_data = mail.fetch(num, '(RFC822)')
+        msg = email.message_from_bytes(msg_data[0][1])
+        subject, encoding = decode_header(msg["Subject"])[0]
+
+        if isinstance(subject, bytes):
+            subject = subject.decode(encoding or "utf-8")
+        
+        # get plain text body
+        body = ""
+        if msg.is_multipart():
+            for part in msg.walk():
+                if part.get_content_type() == "text/plain":
+                    body = part.get_payload(decode=True).decode()
+                elif part.get_content_type() == "text.html" and not body:
+                    html = part.get_payload(decode=True).decode()
+                    body = BeautifulSoup(html, "html.parser").get_text()
+        else:
+            body = msg.get_payload(decode=True).decode()
+        
+        emails.append({
+            "subject": subject,
+            "body":body
+        })
+    
+    mail.logout()
+    return preprocess_emails(emails, max_words=200)
+
 def gmail_service():
     creds = None
 

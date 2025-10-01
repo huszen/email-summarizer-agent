@@ -66,6 +66,14 @@ email_summarizer/
    ```env
    GEMINI_API_KEY=your_gemini_api_key_here
    SUMMARY_RECEIVER=your_email@example.com
+
+   <!-- Only if you use IMAP -->
+   SUMMARY_RECEIVER=your_email@example.com
+   IMAP_SERVER=imap.gmail.com
+   SMTP_SERVER=smtp.gmail.com
+   SMTP_PORT=587
+   EMAIL_USER=your_email@gmail.com
+   EMAIL_PASS=your_password_or_app_password
    ```
 
 5. **Set up Gmail API credentials**
@@ -74,6 +82,22 @@ email_summarizer/
    - The first time you run the script, it will generate `token.json`.
 
 ---
+## 🔄 Email Methods
+
+You can choose between **GMAIL API** and **IMAP/SMTP**:
+
+| Method      | Pros                                               | Cons                                                                 |
+|------------|---------------------------------------------------|----------------------------------------------------------------------|
+| GMAIL API  | - OAuth2 authentication, no password needed      | - Requires a GCP project, `credentials.json`, and setup in Google Cloud Console |
+| IMAP/SMTP  | - Works with any email provider (Gmail, Outlook, Yahoo) | - If using Gmail with 2FA, requires an **App Password** <br> - Less secure than OAuth2 |
+
+**Notes:**
+
+- Make sure IMAP is enabled in your email settings (if using IMAP).  
+- Set the method in your `config` file:
+- EMAIL_METHOD="GMAIL"   # or "IMAP"
+
+```env
 
 ## ▶️ Usage
 
@@ -82,7 +106,6 @@ Run the summarizer:
 ```bash
 python -m app.main
 ```
-
 It will:
 
 1. Fetch yesterday’s emails.
